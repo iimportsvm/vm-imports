@@ -179,7 +179,8 @@
         const card = criarCartao(p);
         card.dataset.categoria = p.categoria;
         card.dataset.genero = p.genero;
-        card.dataset.busca = normalizar(p.nome);
+        // Busca também acha pelo nome antigo "Dream Brand"
+        card.dataset.busca = normalizar(p.nome + (p.nome.includes('Brand Collection') ? ' dream brand' : ''));
         grade.appendChild(card);
       });
       secao.appendChild(grade);
