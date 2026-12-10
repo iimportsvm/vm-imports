@@ -249,12 +249,6 @@
       rolarParaCatalogo();
     });
 
-    $('#hero-hot').addEventListener('click', (e) => {
-      e.preventDefault();
-      definirHot(true);
-      rolarParaCatalogo();
-    });
-
     let espera;
     $('#campo-busca').addEventListener('input', (e) => {
       clearTimeout(espera);
