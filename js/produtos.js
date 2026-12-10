@@ -11,6 +11,11 @@
      hot       → true = aparece em "Mais vendidos" com a etiqueta 🔥 HOT
                  false = produto normal
      foto      → nome EXATO do arquivo da foto (ou "" se ainda não tem foto)
+     ajuste    → (opcional) se a foto aparecer cortada no lugar errado,
+                 diga para onde ela deve "encostar":
+                 "left" = esquerda, "right" = direita,
+                 "top" = topo, "bottom" = embaixo,
+                 ou "50% 65%" (horizontal e vertical em %)
 
    Para ADICIONAR: copie um bloco inteiro, cole no final da lista
    (antes do "];") e troque os dados.
@@ -21,7 +26,7 @@
    ===================================================================== */
 
 const PRODUTOS = [
-  { nome: "Dream Brand 034 VIP Rose 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: true, foto: "Dream Brand 034 VIP Rose 25 ml.jpg" },
+  { nome: "Dream Brand 034 VIP Rose 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: true, foto: "Dream Brand 034 VIP Rose 25 ml.jpg", ajuste: "50% 62%" },
   { nome: "Dream Brand 012 la Vie Est Belle 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: true, foto: "Dream Brand 012 la Vie Est Belle 25 ml.jpg" },
   { nome: "Dream Brand 087 Olympéa 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: false, foto: "Dream Brand 087 Olympéa 25 ml.jpg" },
   { nome: "Dream Brand 136 Scandal 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: true, foto: "Dream Brand 136 Scandal 25 ml.jpg" },
@@ -86,7 +91,7 @@ const PRODUTOS = [
   { nome: "Dream Brand 367 Valaya 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: false, foto: "Dream Brand 367 Valaya 25 ml.jpg" },
   { nome: "Dream Brand 026 Very Irresistible 25 ml", preco: 120.00, categoria: "perfume", genero: "feminino", hot: false, foto: "Dream Brand 026 Very Irresistible 25 ml.jpg" },
   { nome: "Al Wataniah Sabah al Ward 100 ml EDP FEM", preco: 249.70, categoria: "perfume", genero: "feminino", hot: false, foto: "Al Wataniah Sabah al Ward 100 ml EDP FEM.jpg" },
-  { nome: "Yves Saint Laurent Libre EDP 90 ml", preco: 760.90, categoria: "perfume", genero: "feminino", hot: false, foto: "Yves Saint Laurent Libre EDP 90 ml.jpg" },
+  { nome: "Yves Saint Laurent Libre EDP 90 ml", preco: 760.90, categoria: "perfume", genero: "feminino", hot: false, foto: "Yves Saint Laurent Libre EDP 90 ml.jpg", ajuste: "left" },
   { nome: "Dream Brand 154 212 VIP Black 25 ml", preco: 120.00, categoria: "perfume", genero: "masculino", hot: false, foto: "Dream Brand 154 212 VIP Black 25 ml.jpg" },
   { nome: "Dream Brand 116 Invictus 25 ml", preco: 120.00, categoria: "perfume", genero: "masculino", hot: true, foto: "Dream Brand 116 Invictus 25 ml.jpg" },
   { nome: "Dream Brand 100 Sauvage 25 ml", preco: 120.00, categoria: "perfume", genero: "masculino", hot: true, foto: "Dream Brand 100 Sauvage 25 ml.jpg" },

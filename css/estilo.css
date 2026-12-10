@@ -164,15 +164,24 @@ button { font-family: inherit; }
 }
 .produto:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, .55); box-shadow: var(--sombra); }
 /* Todas as fotos com a MESMA altura: troque o 240px se quiser maior/menor */
+/* Quadro da foto em formato RETRATO (4:5), igual para todos os produtos.
+   A foto preenche o quadro todo. Se em algum produto a foto ficar mal
+   posicionada, use o campo "ajuste" dele no js/produtos.js. */
 .produto-foto {
-  height: 240px;
-  flex: 0 0 auto;
+  position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #fff;
-  display: grid;
-  place-items: center;
 }
-.produto-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.produto-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.produto-foto .sem-foto { position: absolute; inset: 0; display: grid; place-items: center; }
 .produto-foto .sem-foto { color: var(--azul); font-family: 'Merriweather', serif; font-size: 14px; text-align: center; padding: 10px; }
 .etiqueta-hot {
   position: absolute;
@@ -473,7 +482,6 @@ button { font-family: inherit; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; }
   .grade { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .produto-foto { height: 170px; }
   .produto-info { padding: 10px; }
   .produto-nome { font-size: 13px; }
   .produto-preco { font-size: 18px; }

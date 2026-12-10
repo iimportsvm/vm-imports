@@ -108,6 +108,7 @@
       img.src = encodeURI(produto.foto);
       img.alt = produto.nome;
       img.loading = 'lazy';
+      if (produto.ajuste) img.style.objectPosition = produto.ajuste; // posição da foto no quadro
       foto.appendChild(img);
     } else {
       foto.appendChild(criar('span', 'sem-foto', 'Foto em breve'));
