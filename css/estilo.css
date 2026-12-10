@@ -108,15 +108,15 @@ button { font-family: inherit; }
 /* ---------- Apresentação ---------- */
 .hero {
   text-align: center;
-  padding: clamp(40px, 7vw, 76px) 20px clamp(36px, 6vw, 56px);
+  padding: clamp(28px, 5vw, 52px) 20px clamp(28px, 4vw, 44px);
   background:
     radial-gradient(ellipse at top, rgba(201, 162, 39, .16), transparent 60%),
     var(--fundo);
   border-bottom: 1px solid var(--linha);
 }
 .hero-logo {
-  width: 140px;
-  height: 140px;
+  width: 110px;
+  height: 110px;
   object-fit: cover;
   border-radius: 50%;
   margin: 0 auto 22px;
@@ -256,20 +256,24 @@ button { font-family: inherit; }
 .produto-acoes .perguntar:hover { background: rgba(37, 211, 102, .1); }
 
 /* ---------- Busca e filtros ---------- */
-.filtros {
+/* Barra de busca e filtros: presa logo abaixo do cabeçalho */
+.barra-filtros {
   position: sticky;
-  top: 73px;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 26px;
-  padding: 14px;
+  top: var(--altura-cabecalho, 73px);
+  z-index: 45;
   background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
+  border-bottom: 1px solid var(--linha);
+  box-shadow: 0 6px 16px rgba(10, 42, 88, .06);
+}
+.filtros {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px clamp(14px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: 10px 16px;
+  align-items: center;
 }
 .busca { position: relative; }
 .busca svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--texto-suave); }
@@ -284,9 +288,11 @@ button { font-family: inherit; }
 }
 .busca input:focus { outline: none; border-color: var(--ouro); background: #fff; }
 .busca input::placeholder { color: var(--texto-suave); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; white-space: nowrap; }
 .chip {
-  padding: 8px 14px;
+  padding: 8px 13px;
   border-radius: 999px;
   border: 1px solid var(--linha);
   background: #fff;
@@ -297,6 +303,8 @@ button { font-family: inherit; }
 }
 .chip:hover { border-color: var(--marinho); }
 .chip.ativo { background: var(--marinho); color: #fff; border-color: var(--marinho); }
+.chip-hot { border-color: rgba(200, 30, 30, .35); }
+.chip-hot.ativo { background: var(--vermelho-hot); border-color: var(--vermelho-hot); color: #fff; }
 .divisor { width: 1px; height: 22px; background: var(--linha); margin: 0 4px; }
 
 .secao-catalogo { margin-bottom: 40px; }
@@ -510,9 +518,11 @@ button { font-family: inherit; }
 @media (max-width: 600px) {
   .logo { height: 44px; width: 44px; }
   .marca-nome { font-size: 16px; }
-  .hero-logo { width: 110px; height: 110px; }
+  .hero-logo { width: 80px; height: 80px; margin-bottom: 14px; }
+  .hero-texto { font-size: 15px; margin: 10px auto 18px; }
   .btn-carrinho span:not(.contador) { display: none; }
-  .filtros { top: 65px; padding: 10px; }
+  .filtros { grid-template-columns: 1fr; padding: 8px 12px; gap: 8px; }
+  .busca input { padding-top: 10px; padding-bottom: 10px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; }

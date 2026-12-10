@@ -152,13 +152,6 @@
     lista.filter((p) => p.hot).concat(lista.filter((p) => !p.hot));
 
   // ---------- Monta a página ----------
-  function montarMaisVendidos() {
-    const grade = $('#grade-hot');
-    const hots = PRODUTOS.filter((p) => p.hot);
-    if (!hots.length) { $('#mais-vendidos').hidden = true; return; }
-    hots.forEach((p) => grade.appendChild(criarCartao(p)));
-  }
-
   function montarCatalogo() {
     const area = $('#catalogo-secoes');
     $('#total-produtos').textContent = PRODUTOS.length + ' produtos disponíveis por encomenda';
@@ -179,6 +172,7 @@
         const card = criarCartao(p);
         card.dataset.categoria = p.categoria;
         card.dataset.genero = p.genero;
+        card.dataset.hot = p.hot ? 'sim' : 'nao';
         // Busca também acha pelo nome antigo "Dream Brand"
         card.dataset.busca = normalizar(p.nome + (p.nome.includes('Brand Collection') ? ' dream brand' : ''));
         grade.appendChild(card);
@@ -189,7 +183,7 @@
   }
 
   // ---------- Busca e filtros ----------
-  const filtro = { categoria: 'todos', genero: 'todos', busca: '' };
+  const filtro = { categoria: 'todos', genero: 'todos', busca: '', hot: false };
 
   function aplicarFiltros() {
     const termos = normalizar(filtro.busca).split(/\s+/).filter(Boolean);
@@ -201,26 +195,64 @@
         const ok =
           (filtro.categoria === 'todos' || card.dataset.categoria === filtro.categoria) &&
           (filtro.genero === 'todos' || card.dataset.genero === filtro.genero) &&
+          (!filtro.hot || card.dataset.hot === 'sim') &&
           termos.every((t) => card.dataset.busca.includes(t));
         card.hidden = !ok;
         if (ok) visiveis++;
       });
       secao.hidden = visiveis === 0;
+      secao.querySelector('h3 small').textContent = '(' + visiveis + ')';
       if (visiveis) algum = true;
     });
 
     $('#nada-encontrado').hidden = algum;
+
+    // Mostra quantos produtos o filtro está exibindo
+    const total = document.querySelectorAll('#catalogo-secoes .produto:not([hidden])').length;
+    const filtrando = filtro.hot || filtro.busca.trim() || filtro.categoria !== 'todos' || filtro.genero !== 'todos';
+    $('#total-produtos').textContent = filtrando
+      ? total + (total === 1 ? ' produto encontrado' : ' produtos encontrados')
+      : PRODUTOS.length + ' produtos disponíveis por encomenda';
+  }
+
+  // Leva a tela até o começo dos produtos (descontando a barra fixa do topo)
+  function rolarParaCatalogo() {
+    const alvo = $('#catalogo');
+    const fixo = $('.cabecalho').offsetHeight + $('#barra-filtros').offsetHeight;
+    const y = alvo.getBoundingClientRect().top + window.scrollY - fixo - 8;
+    if (window.scrollY < y - 4) window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  // Liga/desliga o filtro "Mais vendidos"
+  function definirHot(ligado) {
+    filtro.hot = ligado;
+    const chip = $('#chip-hot');
+    chip.classList.toggle('ativo', ligado);
+    chip.setAttribute('aria-pressed', String(ligado));
+    aplicarFiltros();
   }
 
   function ligarFiltros() {
-    document.querySelectorAll('.chip').forEach((chip) => {
+    document.querySelectorAll('.chip[data-filtro]').forEach((chip) => {
       chip.addEventListener('click', () => {
         const tipo = chip.dataset.filtro;
         filtro[tipo] = chip.dataset.valor;
         document.querySelectorAll('.chip[data-filtro="' + tipo + '"]').forEach((c) =>
           c.classList.toggle('ativo', c === chip));
         aplicarFiltros();
+        rolarParaCatalogo();
       });
+    });
+
+    $('#chip-hot').addEventListener('click', () => {
+      definirHot(!filtro.hot);
+      rolarParaCatalogo();
+    });
+
+    $('#hero-hot').addEventListener('click', (e) => {
+      e.preventDefault();
+      definirHot(true);
+      rolarParaCatalogo();
     });
 
     let espera;
@@ -229,8 +261,14 @@
       espera = setTimeout(() => {
         filtro.busca = e.target.value;
         aplicarFiltros();
-      }, 150);
+        if (filtro.busca.trim()) rolarParaCatalogo();
+      }, 200);
     });
+  }
+
+  // A barra de filtros gruda logo abaixo do cabeçalho (a altura muda no celular)
+  function ajustarAlturaCabecalho() {
+    document.documentElement.style.setProperty('--altura-cabecalho', $('.cabecalho').offsetHeight + 'px');
   }
 
   // ---------- Carrinho ----------
@@ -398,9 +436,10 @@
 
   // ---------- Começa tudo ----------
   preencherTextosDaLoja();
-  montarMaisVendidos();
   montarCatalogo();
   ligarFiltros();
+  ajustarAlturaCabecalho();
+  window.addEventListener('resize', ajustarAlturaCabecalho);
   carregar();
   ligarCarrinho();
   atualizarCarrinho();

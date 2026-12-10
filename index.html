@@ -36,6 +36,29 @@
     </button>
   </header>
 
+  <!-- ===================== BUSCA E FILTROS =====================
+       Fica logo abaixo do cabeçalho e continua presa no topo ao rolar a página -->
+  <div class="barra-filtros" id="barra-filtros">
+    <div class="filtros" id="filtros">
+      <div class="busca">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        <input type="search" id="campo-busca" placeholder="Buscar perfume, marca ou inspiração..." aria-label="Buscar produtos">
+      </div>
+      <div class="chips" role="group" aria-label="Filtros">
+        <button class="chip chip-hot" id="chip-hot" aria-pressed="false">🔥 Mais vendidos</button>
+        <span class="divisor" aria-hidden="true"></span>
+        <button class="chip ativo" data-filtro="categoria" data-valor="todos">Tudo</button>
+        <button class="chip" data-filtro="categoria" data-valor="perfume">Perfumes</button>
+        <button class="chip" data-filtro="categoria" data-valor="cosmetico">Cosméticos</button>
+        <span class="divisor" aria-hidden="true"></span>
+        <button class="chip ativo" data-filtro="genero" data-valor="todos">Todos</button>
+        <button class="chip" data-filtro="genero" data-valor="feminino">Feminino</button>
+        <button class="chip" data-filtro="genero" data-valor="masculino">Masculino</button>
+        <button class="chip" data-filtro="genero" data-valor="unissex">Unissex</button>
+      </div>
+    </div>
+  </div>
+
   <main id="inicio">
 
     <!-- ===================== APRESENTAÇÃO ===================== -->
@@ -45,18 +68,9 @@
       <h1>Essência única,<br><span>estilo inesquecível.</span></h1>
       <p class="hero-texto">Escolha seu perfume, monte o pedido aqui e finalize pelo WhatsApp. Simples assim.</p>
       <div class="hero-botoes">
-        <a href="#mais-vendidos" class="botao botao-ouro">Ver os mais vendidos</a>
+        <a href="#catalogo" class="botao botao-ouro" id="hero-hot">🔥 Ver os mais vendidos</a>
         <a href="#" class="botao botao-contorno" id="hero-whats" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
       </div>
-    </section>
-
-    <!-- ===================== MAIS VENDIDOS (produtos com hot: true) ===================== -->
-    <section class="bloco" id="mais-vendidos">
-      <div class="bloco-titulo">
-        <h2>🔥 Mais vendidos</h2>
-        <p>Os queridinhos dos nossos clientes</p>
-      </div>
-      <div class="grade" id="grade-hot"></div>
     </section>
 
     <!-- ===================== CATÁLOGO ===================== -->
@@ -64,24 +78,6 @@
       <div class="bloco-titulo">
         <h2>Catálogo completo</h2>
         <p id="total-produtos"></p>
-      </div>
-
-      <!-- Busca e filtros (ficam grudados no topo ao rolar) -->
-      <div class="filtros" id="filtros">
-        <div class="busca">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
-          <input type="search" id="campo-busca" placeholder="Buscar perfume, marca ou inspiração..." aria-label="Buscar produtos">
-        </div>
-        <div class="chips" role="group" aria-label="Filtrar por categoria">
-          <button class="chip ativo" data-filtro="categoria" data-valor="todos">Tudo</button>
-          <button class="chip" data-filtro="categoria" data-valor="perfume">Perfumes</button>
-          <button class="chip" data-filtro="categoria" data-valor="cosmetico">Cosméticos</button>
-          <span class="divisor" aria-hidden="true"></span>
-          <button class="chip ativo" data-filtro="genero" data-valor="todos">Todos</button>
-          <button class="chip" data-filtro="genero" data-valor="feminino">Feminino</button>
-          <button class="chip" data-filtro="genero" data-valor="masculino">Masculino</button>
-          <button class="chip" data-filtro="genero" data-valor="unissex">Unissex</button>
-        </div>
       </div>
 
       <div id="catalogo-secoes"><!-- produtos aparecem aqui (js/app.js) --></div>
